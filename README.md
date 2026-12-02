@@ -81,37 +81,33 @@ All the charts are saved in the screenshots folder.
 
 ## Insights
 
-1. **Citations had the highest average score** (68.48) among the Times ranking factors and **research had the lowest** (37.20). Teaching was also low at 38.37.
-2. **Each ranking covers a different number of universities.** CWUR has 1,000, Shanghai has 500 and Times has 401.
-3. **The USA has the most ranked universities** with 108 in the Times ranking. The UK has 45 and Germany has 28.
-4. **The USA has the most top 100 universities in both Times and CWUR**, but more in CWUR (55) than in Times (45). The UK, Germany and the Netherlands have more top 100 universities in Times than in CWUR. This shows that the ranking we choose changes how countries compare.
-5. **The USA has the highest average score** (62.86) among countries with at least 3 ranked universities, followed by Switzerland (60.70) and South Korea (60.15). I added this minimum because before that, Italy was in the top 3 with only one university, which was misleading.
-6. **Research (0.93) and teaching (0.91) have the strongest relationship with the total score.** Citations has a moderate relationship (0.49), while income and international outlook have weak relationships.
-7. **Harvard University had the highest research score** (98.6), followed by Caltech (98.1) and the University of Oxford (97.7). All of the top 10 universities scored above 90.
+1. Citations had the highest average score (68.48) among the Times ranking factors and research had the lowest (37.20). Teaching was also low at 38.37.
+2. Each ranking covers a different number of universities. CWUR has 1,000, Shanghai has 500 and Times has 401.
+3. The USA has the most ranked universities with 108 in the Times ranking. The UK has 45 and Germany has 28.
+4. The USA has the most top 100 universities in both Times and CWUR, but more in CWUR (55) than in Times (45). The UK, Germany and the Netherlands have more top 100 universities in Times than in CWUR. This shows that the ranking we choose changes how countries compare.
+5. The USA has the highest average score (62.86) among countries with at least 3 ranked universities, followed by Switzerland (60.70) and South Korea (60.15). I added this minimum because before that, Italy was in the top 3 with only one university, which was misleading.
+6. Research (0.93) and teaching (0.91) have the strongest relationship with the total score. Citations has a moderate relationship (0.49), while income and international outlook have weak relationships.
+7. Harvard University had the highest research score (98.6), followed by Caltech (98.1) and the University of Oxford (97.7). All of the top 10 universities scored above 90.
 
 ## Recommendations for Improvement
 
-1. **Use more years.** I only used 2015. Using all the years would show if countries and universities are moving up or down over time.
-2. **Match university names across rankings.** The same university can be written differently in each dataset. Matching the names would make it possible to compare the same university in all three rankings.
-3. **Add countries to the Shanghai data.** It does not have a country column, and the school and country table only matched about 68 of the top 100 universities. Better name matching would let me include Shanghai in the country comparison.
-4. **Use the supplementary data.** I cleaned the education spending and attainment data but did not analyse it. A next step could be checking if countries that spend more on education have more ranked universities.
-5. **Compare countries fairly.** Bigger countries naturally have more universities, so comparing universities per million people would be fairer.
-6. **Handle rank ranges better.** Ranks like "201 to 225" are stored as 201, which loses some detail. Using the middle of the range could be better.
-7. **Make better charts.** Using libraries like Seaborn or Plotly would make the charts more attractive and interactive.
+1. I only used 2015. Using all the years would show if countries and universities are moving up or down over time.
+2. The same university can be written differently in each dataset. Matching the names would make it possible to compare the same university in all three rankings.
+3. The Shanghai data does not have a country column, and the school and country table only matched about 68 of the top 100 universities. Better name matching would let me include Shanghai in the country comparison.
+4. I cleaned the education spending and attainment data but did not analyse it. A next step could be checking if countries that spend more on education have more ranked universities.
+5. Bigger countries naturally have more universities, so comparing universities per million people would be fairer.
+6. Ranks like "201 to 225" are stored as 201, which loses some detail. Using the middle of the range could be better.
+7. Using libraries like Seaborn or Plotly would make the charts more attractive and interactive.
 
 ## Project Folder
 
-```
-├── screenshots/                                    5 charts from the notebook
-├── EDA_University Ranking                          my analysis notebook (from Kaggle)
-├── README.md
-├── cwurData.csv
-├── education_expenditure_supplementary_data.csv
-├── educational_attainment_supplementary_data.csv
-├── school_and_country_table.csv
-├── shanghaiData.csv
-└── timesData.csv
-```
+screenshots: 5 charts from the notebook
+
+EDA_University Ranking: my analysis notebook from Kaggle
+
+README.md: project description
+
+The 6 CSV files are the dataset from Kaggle.
 
 ## How to Run
 
