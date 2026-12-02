@@ -4,6 +4,8 @@
 
 In this project I did exploratory data analysis on world university rankings. I used data from three ranking systems: Times Higher Education, CWUR (Center for World University Rankings) and Shanghai (ARWU). The dataset also had some extra data about education spending and educational attainment in different countries. I mainly focused on the year 2015 because all three rankings have data for that year.
 
+I chose this dataset because I was curious about how universities are ranked and why the same university can have a different position in different rankings. I also wanted to practice data cleaning and analysis on a real dataset that was a bit messy.
+
 I got the data from Kaggle: [World University Rankings](https://www.kaggle.com/datasets/mylesoneill/world-university-rankings)
 
 These are the questions I wanted to answer:
@@ -40,15 +42,15 @@ The dataset has 6 CSV files:
 
 ## Tools and Technologies
 
-I used **Python** for the whole project. I used **pandas** to load, clean and analyse the data, **NumPy** to handle missing values and **Matplotlib** to make the charts. I wrote and ran all the code in a **Kaggle Notebook**, which works the same way as Jupyter Notebook. I used **GitHub** to share the project.
+I used Python for the whole project. I used pandas to load, clean and analyse the data, NumPy to handle missing values and Matplotlib to make the charts. I wrote and ran all the code in a Kaggle Notebook, which works the same way as Jupyter Notebook. I used GitHub to share the project.
 
 ## Process
 
-**Step 1: Loading the data**
+### Step 1: Loading the data
 
 I loaded all 6 CSV files using pandas and checked how many rows and columns each one had.
 
-**Step 2: Data cleaning**
+### Step 2: Data cleaning
 
 This step took the most time. These are the things I did:
 
@@ -63,11 +65,11 @@ This step took the most time. These are the things I did:
 
 One problem I faced was with the Shanghai ranks. After rank 100 they are written as ranges, and my first code turned them into missing values. Because of this I lost 400 universities and the Shanghai 2015 data showed only 100 rows. After I fixed the rank cleaning it correctly showed 500 universities.
 
-**Step 3: Analysis**
+### Step 3: Analysis
 
 I filtered the data for 2015 and used groupby, value counts, averages and correlation to answer my questions.
 
-**Step 4: Visualisation**
+### Step 4: Visualisation
 
 I made 5 charts using Matplotlib:
 
@@ -98,6 +100,14 @@ All the charts are saved in the screenshots folder.
 5. Bigger countries naturally have more universities, so comparing universities per million people would be fairer.
 6. Ranks like "201 to 225" are stored as 201, which loses some detail. Using the middle of the range could be better.
 7. Using libraries like Seaborn or Plotly would make the charts more attractive and interactive.
+
+## What I Learned
+
+This project helped me understand how much time data cleaning really takes. Before this I thought most of the work would be making charts, but cleaning the data took longer than the analysis. The hardest part for me was the rank columns, because the ranges were turning into missing values and I did not notice it at first. When I saw Shanghai had only 100 universities instead of 500, I went back to the cleaning code and fixed it. This taught me to always check the number of rows after every cleaning step.
+
+I also learned that averages can be misleading when a group is very small. Italy was showing in the top 3 countries only because it had one university with a score, so I added a minimum of 3 universities to make the comparison fair.
+
+Overall, I got more comfortable with pandas, especially groupby, value counts and handling missing values, and with making simple charts in Matplotlib.
 
 ## Project Folder
 
