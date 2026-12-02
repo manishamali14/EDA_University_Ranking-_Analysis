@@ -1,56 +1,94 @@
 # World University Rankings Analysis
 
-Exploratory data analysis of the 2015 world university rankings from **Times Higher Education**, **CWUR** and **Shanghai (ARWU)**.
+In this project I did exploratory data analysis on world university rankings. I used three ranking systems, Times Higher Education, CWUR and Shanghai (ARWU), and focused on the year 2015 because all three rankings have data for that year.
 
-Dataset: [World University Rankings](https://www.kaggle.com/datasets/mylesoneill/world-university-rankings) on Kaggle.
+I got the data from Kaggle: [World University Rankings](https://www.kaggle.com/datasets/mylesoneill/world-university-rankings)
 
-## Data
+## Dataset
 
-| File | Description |
-|------|-------------|
-| `timesData.csv` | Times Higher Education rankings (2011–2016) |
-| `cwurData.csv` | CWUR rankings (2012–2015) |
-| `shanghaiData.csv` | Shanghai / ARWU rankings (2005–2015) |
-| `school_and_country_table.csv` | University to country lookup |
-| `education_expenditure_supplementary_data.csv` | OECD education spending (% of GDP) |
-| `educational_attainment_supplementary_data.csv` | World Bank educational attainment |
+The dataset has 6 CSV files:
 
-## Data cleaning
+| File | What it contains |
+|------|------------------|
+| timesData.csv | Times Higher Education rankings from 2011 to 2016 |
+| cwurData.csv | CWUR rankings from 2012 to 2015 |
+| shanghaiData.csv | Shanghai rankings from 2005 to 2015 |
+| school_and_country_table.csv | Country of each university |
+| education_expenditure_supplementary_data.csv | Education spending by country |
+| educational_attainment_supplementary_data.csv | Educational attainment by country |
 
-- Checked for duplicates (none found), removed empty rows and stripped extra spaces
-- Fixed country name typos and differences (e.g. `Unisted States of America`, `USA`, `Russia`, `Korea, Rep.`)
-- Converted banded ranks such as `201-225` and `=12` to numbers
-- Removed `%`, `,` and `-` from Times columns
-- Filled a few missing student statistics with the median
-- Left `total_score` missing where it isn't published (outside the Times top ~200 and the Shanghai top 100)
+## Tools Used
 
-## Analysis (2015)
+1. Python
+2. pandas
+3. NumPy
+4. Matplotlib
+5. Jupyter Notebook (Kaggle)
 
-1. Average Times ranking factors
-2. Number of universities in each ranking
-3. Universities by country and the top 10 countries
-4. Times vs CWUR: countries in the top 100
-5. Average university score by country (at least 3 universities)
-6. Correlation of ranking factors with total score
-7. Top 10 universities by research score
+## Data Cleaning
 
-## Key findings
+These are the steps I followed to clean the data:
 
-- The **USA** has the most ranked universities (108 in Times), followed by the UK (45) and Germany (28).
-- The USA dominates the top 100 in both Times (45) and CWUR (55).
-- **Research (0.93)** and **teaching (0.91)** are most strongly linked to the Times total score.
-- **Harvard** has the highest research score (98.6), followed by Caltech and Oxford.
-- The rankings cover different numbers of universities: Times 401, Shanghai 500, CWUR 1,000.
+1. Checked for duplicate rows. I did not find any duplicates.
+2. Removed empty rows and extra spaces in country names.
+3. Fixed spelling mistakes in country names. For example "Unisted States of America" and "USA" were changed to "United States of America".
+4. Fixed the rank columns. Some ranks were written like "=12" or as a range like "201 to 225", so I kept only the first number.
+5. Removed symbols like "%" and "," from the Times columns and changed them to numbers.
+6. Filled a few missing student values with the median.
+7. Did not fill the missing total scores because they are only given for the top universities, and filling them would mean making up data.
 
-## How to run
+## Questions I Answered
+
+1. What are the average scores of the Times ranking factors?
+2. How many universities are in each ranking?
+3. Which countries have the most ranked universities?
+4. Do Times and CWUR agree on which countries have the most top 100 universities?
+5. Which countries have the highest average university score?
+6. Which ranking factors are most related to the total score?
+7. Which universities have the highest research score?
+
+## What I Found
+
+1. The USA has the most ranked universities (108 in Times), then the UK (45) and Germany (28).
+2. The USA has the most top 100 universities in both Times (45) and CWUR (55).
+3. Research (0.93) and teaching (0.91) have the strongest relationship with the total score.
+4. Harvard has the highest research score (98.6), followed by Caltech and Oxford.
+5. Each ranking covers a different number of universities: Times has 401, Shanghai has 500 and CWUR has 1,000.
+
+## Project Folder
+
+```
+├── screenshots/                                    5 charts from the notebook
+├── EDA_University Ranking                          my analysis notebook (from Kaggle)
+├── README.md
+├── cwurData.csv
+├── education_expenditure_supplementary_data.csv
+├── educational_attainment_supplementary_data.csv
+├── school_and_country_table.csv
+├── shanghaiData.csv
+└── timesData.csv
+```
+
+## How to Run
+
+The easiest way is to open the notebook on Kaggle and click Run All.
+
+To run it on your own computer, first install the libraries:
 
 ```bash
 pip install pandas numpy matplotlib jupyter
+```
+
+Then open Jupyter Notebook in the project folder:
+
+```bash
 jupyter notebook
 ```
 
-Open the notebook and run all cells. Change `path` in the first cell if the CSVs are not in the Kaggle input folder.
+Open the EDA_University Ranking notebook and change the path in the first cell to "./" because the CSV files are in the same folder as the notebook. Then click Run All.
 
 ## Author
 
-Manisha Mali
+**Manisha Balbhim Mali**
+
+LinkedIn: [linkedin.com/in/manisha-mali-970b44129](https://www.linkedin.com/in/manisha-mali-970b44129/)
